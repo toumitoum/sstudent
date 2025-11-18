@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الطلاب</title>
+</head>
+<body>
+
+    <h2>تسجيل طالب</h2>
+
+    <input id="name" placeholder="الاسم"><br><br>
+    <input id="level" placeholder="المستوى (مثلاً: مبتدئ، متوسط، متقدم)"><br><br>
+
+    <button onclick="saveStudent()">حفظ</button>
+
+    <p id="result"></p>
+
+    <script>
+        const url = "https://cubkuwqyvifpoyxvvykr.supabase.co/rest/v1/students";
+        const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1Ymt1d3F5dmlmcG95eHZ2eWtyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjMzOTI4ODksImV4cCI6MjA3ODk2ODg4OX0.PJYXQWy3s3SvLhLb1LdTJDEK9TgAded3mKKgtZ_DVOI";
+
+        async function saveStudent() {
+            const name = document.getElementById("name").value;
+            const level = document.getElementById("level").value;
+
+            const payload = { name, level };
+
+            try {
+                await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "apikey": anonKey,
+                        "Authorization": `Bearer ${anonKey}`,
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                document.getElementById("result").innerText =
+                    "تم حفظ بيانات الطالب بنجاح ✔";
+
+            } catch (error) {
+                document.getElementById("result").innerText =
+                    "حدث خطأ أثناء الحفظ";
+            }
+        }
+    </script>
+
+</body>
+</html>
